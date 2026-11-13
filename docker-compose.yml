@@ -1,0 +1,52 @@
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: poc-rustfs
+    environment:
+      - RUSTFS_ACCESS_KEY=rustfsadmin
+      - RUSTFS_SECRET_KEY=rustfsadmin
+      - RUSTFS_VOLUMES=/data
+      - RUSTFS_ADDRESS=:9000
+      - RUSTFS_CONSOLE_ADDRESS=:9001
+      - RUSTFS_CONSOLE_ENABLE=true
+    ports:
+      - "9000:9000" # S3 API
+      - "9001:9001" # Web Console
+    volumes:
+      - rustfs-data:/data
+
+  doris:
+    image: apache/doris:all-in-one-4.1.3
+    container_name: poc-doris
+    environment:
+      - FE_HEAP=1024m
+    ports:
+      - "9030:9030" # MySQL Wire Protocol
+      - "8030:8030" # Doris Web UI
+    depends_on:
+      - rustfs
+
+  trino:
+    image: trinodb/trino:latest
+    container_name: poc-trino
+    environment:
+      - JVM_MAX_HEAP=2G
+    ports:
+      - "8080:8080" # Trino Web UI & HTTP API
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog
+    depends_on:
+      - rustfs
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: poc-clickhouse
+    ports:
+      - "8123:8123" # HTTP / JDBC Interface
+    environment:
+      - CLICKHOUSE_DB=analytics
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=password123
+
+volumes:
+  rustfs-data:
