@@ -198,6 +198,3 @@ python3 benchmarks/bench_03_federated_5q.py
 * **Doris 4.1 S3 Path-Style Routing:** Doris 4.x uses `"use_path_style" = "true"` (without the `s3.` prefix) paired with RustFS's container IPv4 address (`http://<ip>:9000`) to prevent virtual-hosted-style DNS errors (`UnknownHostException: warehouse.rustfs`).
 * **ClickHouse JDBC Compatibility:** Doris's JDBC catalog uses the self-contained `clickhouse-jdbc-0.4.6-shaded.jar` with `?compress=0` appended to the JDBC URL to avoid HTTP compression header mismatches (`Magic is not correct - expect [-126] but got [-64]`).
 
-```
-
-```
