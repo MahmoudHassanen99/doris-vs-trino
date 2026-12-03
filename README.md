@@ -87,10 +87,10 @@ To eliminate single-query caching bias, 5 distinct SQL operator shapes were exec
 | Query Pattern (10M Rows) | Trino (JVM) | Apache Doris (C++ SIMD) | Speedup |
 | --- | --- | --- | --- |
 | **Q1: Filtered Multi-Group Aggregation** *(Cold)* | 3,969.19 ms | **1,934.27 ms** | **2.05× faster** |
-| **Q2: High-Cardinality `GROUP BY` + Top 20** *(49K keys)* | 2,040.10 ms | **458.18 ms** | **4.45× faster** |
-| **Q3: Exact `COUNT(DISTINCT)**` | 4,132.08 ms | **419.40 ms** | **9.85× faster** |
-| **Q4: Conditional `CASE WHEN` Pivot** | 952.39 ms | **549.94 ms** | **1.73× faster** |
-| **Q5: Partitioned Window `RANK() OVER**` | 3,702.85 ms | **798.11 ms** | **4.64× faster** |
+| **Q2: High-Cardinality** `GROUP BY` + **Top 20** *(49K keys)* | 2,040.10 ms | **458.18 ms** | **4.45× faster** |
+| **Q3: Exact** `COUNT(DISTINCT)` | 4,132.08 ms | **419.40 ms** | **9.85× faster** |
+| **Q4: Conditional** `CASE WHEN` **Pivot** | 952.39 ms | **549.94 ms** | **1.73× faster** |
+| **Q5: Partitioned Window** `RANK() OVER` | 3,702.85 ms | **798.11 ms** | **4.64× faster** |
 | **Total Suite Execution Time** | **14,796.60 ms** | **4,159.91 ms** | **3.56× faster** |
 | **Total Query Memory Spike (Peak − Idle)** | **+1,213.2 MB** | **+405.1 MB** | **3.0× more memory-efficient** |
 
